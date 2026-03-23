@@ -1,0 +1,7 @@
+[23-Nov-2025 12:38:53 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\login.php on line 21
+[23-Nov-2025 14:59:38 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\login.php on line 21
+[23-Nov-2025 15:02:24 Africa/Nairobi] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list'
+[24-Nov-2025 15:11:53 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\login.php on line 21
+[05-Feb-2026 13:20:56 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\reset_password.php on line 17
+[10-Feb-2026 11:34:17 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\login.php on line 21
+[17-Mar-2026 13:40:16 Africa/Nairobi] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\health-tracker\public\login.php on line 21
