@@ -91,29 +91,29 @@ $title = "Sign In - Health Tracker";
 require_once __DIR__ . '/../src/views/partials/header.php';
 ?>
 
-<div class="min-h-screen pt-24 bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-hidden">
     <!-- Animated background elements -->
     <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute -top-40 -right-32 w-80 h-80 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
-        <div class="absolute -bottom-40 -left-32 w-96 h-96 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
+        <div class="absolute -top-28 -right-24 w-56 h-56 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-44 h-44 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
     </div>
 
     <!-- Login Card -->
     <div class="relative z-10 w-full max-w-md">
-        <div class="login-card bg-white rounded-3xl shadow-2xl border-2 border-gray-300 transition-shadow duration-300 hover:shadow-3xl">
+        <div class="login-card bg-white rounded-2xl shadow-2xl border border-gray-300">
             <!-- Header -->
-            <div class="px-8 pt-8 pb-2">
-                <div class="flex items-center justify-center mb-8">
-                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center transform transition-transform duration-300 hover:rotate-12" style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%);">
+            <div class="px-6 pt-6 pb-2 sm:px-7 sm:pt-7">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%);">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                         </svg>
                     </div>
                 </div>
-                <h1 class="text-4xl font-bold text-center mb-2 animate-fade-in" style="color: #1f2937;">Health Tracker</h1>
-                <h2 class="text-2xl font-semibold text-center mb-6 animate-fade-in" style="color: #1f2937; animation-delay: 0.2s;">Welcome Back</h2>
-                <p class="text-center text-base text-gray-700 mb-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <h1 class="text-2xl sm:text-3xl font-bold text-center mb-1 animate-fade-in" style="color: #1f2937;">Health Tracker</h1>
+                <h2 class="text-lg sm:text-xl font-semibold text-center mb-3 animate-fade-in" style="color: #1f2937; animation-delay: 0.2s;">Welcome Back</h2>
+                <p class="text-center text-sm text-gray-700 mb-4 animate-fade-in" style="animation-delay: 0.4s;">
                     Don't have an account?
                     <a href="register.php" class="font-semibold hover:text-gray-600 transition-colors duration-200 underline decoration-2 underline-offset-4" style="color: #1f2937;">
                         Sign up for free
@@ -122,10 +122,10 @@ require_once __DIR__ . '/../src/views/partials/header.php';
             </div>
 
             <!-- Form -->
-            <div class="px-8 pb-8">
-                <form id="loginForm" method="POST" action="login.php" class="space-y-6">
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7">
+                <form id="loginForm" method="POST" action="login.php" class="space-y-4">
                     <div class="animate-fade-in" style="animation-delay: 0.6s;">
-                        <label for="email" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                        <label for="email" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                             Email Address
                         </label>
                         <div class="relative">
@@ -136,7 +136,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                 autocomplete="email" 
                                 required 
                                 value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>"
-                                class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium"
+                                class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium"
                                 style="color: #1f2937;"
                                 placeholder="Enter your email address"
                             >
@@ -149,7 +149,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                     </div>
 
                     <div class="animate-fade-in" style="animation-delay: 0.8s;">
-                        <label for="password" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                        <label for="password" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                             Password
                         </label>
                         <div class="relative">
@@ -159,7 +159,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                 type="password" 
                                 autocomplete="current-password" 
                                 required 
-                                class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium pr-12"
+                                class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium pr-12"
                                 style="color: #1f2937;"
                                 placeholder="Enter your password"
                             >
@@ -180,20 +180,20 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between animate-fade-in" style="animation-delay: 1s;">
+                    <div class="flex items-center justify-between gap-3 animate-fade-in" style="animation-delay: 1s;">
                         <div class="flex items-center">
                             <input 
                                 id="remember_me" 
                                 name="remember_me" 
                                 type="checkbox" 
-                                class="h-5 w-5 border-gray-300 rounded focus:ring-2 transition-colors duration-200"
+                                class="h-4 w-4 border-gray-300 rounded focus:ring-2 transition-colors duration-200"
                                 style="accent-color: #1f2937;"
                             >
-                            <label for="remember_me" class="ml-2 block text-base font-medium" style="color: #1f2937;">
+                            <label for="remember_me" class="ml-2 block text-sm font-medium" style="color: #1f2937;">
                                 Remember me
                             </label>
                         </div>
-                        <div class="text-base">
+                        <div class="text-sm">
                             <a href="forgot_password.php" class="font-semibold hover:text-gray-600 transition-colors duration-200 underline decoration-2 underline-offset-4" style="color: #1f2937;">
                                 Forgot password?
                             </a>
@@ -204,7 +204,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                         <button
                             type="submit"
                             id="loginButton"
-                            class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-1 active:scale-95"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm sm:text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                             style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%); box-shadow: 0 4px 15px rgba(28, 37, 41, 0.3);"
                             onmouseover="this.style.background='linear-gradient(135deg, #111827 0%, #34d399 100%)'"
                             onmouseout="this.style.background='linear-gradient(135deg, #1f2937 0%, #34d399 100%)'"
@@ -230,8 +230,8 @@ require_once __DIR__ . '/../src/views/partials/header.php';
         </div>
         
         <!-- Footer -->
-        <div class="text-center mt-8 animate-fade-in" style="animation-delay: 1.6s;">
-            <p class="text-base font-medium" style="color: #1f2937;">
+        <div class="text-center mt-4 animate-fade-in" style="animation-delay: 1.6s;">
+            <p class="text-xs sm:text-sm font-medium" style="color: #1f2937;">
                 © 2025 Health Tracker. Built with ❤️ for better wellness.
             </p>
         </div>

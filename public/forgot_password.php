@@ -89,34 +89,34 @@ $title = "Forgot Password - Health Tracker";
 require_once __DIR__ . '/../src/views/partials/header.php';
 ?>
 
-<div class="min-h-screen pt-24 bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-hidden">
     <!-- Animated background elements -->
     <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute -top-40 -right-32 w-80 h-80 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
-        <div class="absolute -bottom-40 -left-32 w-96 h-96 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
+        <div class="absolute -top-28 -right-24 w-56 h-56 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-44 h-44 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
     </div>
 
     <!-- Forgot Password Card -->
     <div class="relative z-10 w-full max-w-md">
-        <div class="bg-white rounded-3xl shadow-2xl border-2 border-gray-300 transition-shadow duration-300 hover:shadow-3xl">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-300">
             <!-- Header -->
-            <div class="px-8 pt-8 pb-2">
-                <div class="flex items-center justify-center mb-8">
-                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-2xl flex items-center justify-center transform transition-transform duration-300 hover:rotate-12">
+            <div class="px-6 pt-6 pb-2 sm:px-7 sm:pt-7">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%);">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
                         </svg>
                     </div>
                 </div>
-                <h1 class="text-3xl font-bold text-center mb-2 text-gray-900">Forgot Password?</h1>
-                <p class="text-center text-base text-gray-600 mb-8">
+                <h1 class="text-2xl sm:text-3xl font-bold text-center mb-1 text-gray-900">Forgot Password?</h1>
+                <p class="text-center text-sm text-gray-600 mb-4">
                     No worries! Enter your email and we'll send you reset instructions.
                 </p>
             </div>
 
             <!-- Form -->
-            <div class="px-8 pb-8">
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7">
                 <?php if ($successMessage): ?>
                     <div class="mb-6 p-4 bg-green-50 border-l-4 border-green-400 rounded-lg">
                         <div class="flex items-start">
@@ -150,9 +150,9 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                     </div>
                 <?php endif; ?>
 
-                <form id="forgotPasswordForm" method="POST" action="forgot_password.php" class="space-y-6">
+                <form id="forgotPasswordForm" method="POST" action="forgot_password.php" class="space-y-4">
                     <div>
-                        <label for="email" class="block text-base font-semibold mb-3 text-gray-900">
+                        <label for="email" class="block text-sm font-semibold mb-2 text-gray-900">
                             Email Address
                         </label>
                         <div class="relative">
@@ -162,7 +162,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                 type="email" 
                                 autocomplete="email" 
                                 required 
-                                class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium text-gray-900"
+                                class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium text-gray-900"
                                 placeholder="Enter your email address"
                             >
                             <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
@@ -177,7 +177,10 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                         <button
                             type="submit"
                             id="resetButton"
-                            class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-1 active:scale-95 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm sm:text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+                            style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%); box-shadow: 0 4px 15px rgba(28, 37, 41, 0.3);"
+                            onmouseover="this.style.background='linear-gradient(135deg, #111827 0%, #34d399 100%)'"
+                            onmouseout="this.style.background='linear-gradient(135deg, #1f2937 0%, #34d399 100%)'"
                         >
                             <span class="absolute left-0 inset-y-0 flex items-center pl-3">
                                 <svg id="resetIcon" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -194,8 +197,8 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                     </div>
                 </form>
 
-                <div class="mt-6 text-center">
-                    <a href="login.php" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors duration-200 inline-flex items-center">
+                <div class="mt-4 text-center">
+                    <a href="login.php" class="text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors duration-200 inline-flex items-center">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                         </svg>
@@ -206,8 +209,8 @@ require_once __DIR__ . '/../src/views/partials/header.php';
         </div>
         
         <!-- Footer -->
-        <div class="text-center mt-8">
-            <p class="text-sm text-gray-600">
+        <div class="text-center mt-4">
+            <p class="text-xs sm:text-sm text-gray-600">
                 © 2025 Health Tracker. All rights reserved.
             </p>
         </div>

@@ -128,31 +128,31 @@ $title = "Sign Up - Health Tracker";
 require_once __DIR__ . '/../src/views/partials/header.php';
 ?>
 
-<div class="min-h-screen pt-24 bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-hidden">
     <!-- Animated background elements -->
     <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute -top-40 -right-32 w-80 h-80 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
-        <div class="absolute -bottom-40 -left-32 w-96 h-96 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
-        <div class="absolute top-20 left-20 w-32 h-32 opacity-8 rounded-full animate-pulse" style="background-color: #1f2937; animation-delay: 1s;"></div>
-        <div class="absolute bottom-20 right-20 w-40 h-40 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 2s; animation-delay: 0.5s;"></div>
+        <div class="absolute -top-28 -right-24 w-56 h-56 opacity-10 rounded-full animate-pulse" style="background-color: #1f2937;"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 3s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-44 h-44 opacity-5 rounded-full animate-ping" style="background-color: #1f2937; animation-duration: 4s;"></div>
+        <div class="absolute top-16 left-16 w-24 h-24 opacity-8 rounded-full animate-pulse" style="background-color: #1f2937; animation-delay: 1s;"></div>
+        <div class="absolute bottom-16 right-16 w-28 h-28 opacity-10 rounded-full animate-bounce" style="background-color: #34d399; animation-duration: 2s; animation-delay: 0.5s;"></div>
     </div>
 
     <!-- Register Card -->
     <div class="relative z-10 w-full max-w-2xl">
-        <div class="register-card bg-white rounded-3xl shadow-2xl border-2 border-gray-300 transition-shadow duration-300 hover:shadow-3xl">
+        <div class="register-card bg-white rounded-2xl shadow-2xl border border-gray-300">
             <!-- Header -->
-            <div class="px-8 pt-8 pb-2">
-                <div class="flex items-center justify-center mb-8">
-                    <div class="w-16 h-16 bg-black rounded-2xl flex items-center justify-center transform transition-transform duration-300 hover:rotate-12">
+            <div class="px-6 pt-6 pb-2 sm:px-7 sm:pt-7">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 bg-black rounded-xl flex items-center justify-center">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                         </svg>
                     </div>
                 </div>
-                <h1 class="text-4xl font-bold text-center mb-2 animate-fade-in" style="color: #1f2937;">Join Health Tracker</h1>
-                <h2 class="text-2xl font-semibold text-center mb-6 animate-fade-in" style="color: #1f2937; animation-delay: 0.2s;">Start Your Wellness Journey</h2>
-                <p class="text-center text-base text-gray-700 mb-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <h1 class="text-2xl sm:text-3xl font-bold text-center mb-1 animate-fade-in" style="color: #1f2937;">Join Health Tracker</h1>
+                <h2 class="text-lg sm:text-xl font-semibold text-center mb-3 animate-fade-in" style="color: #1f2937; animation-delay: 0.2s;">Start Your Wellness Journey</h2>
+                <p class="text-center text-sm text-gray-700 mb-4 animate-fade-in" style="animation-delay: 0.4s;">
                     Already have an account?
                     <a href="login.php" class="font-semibold hover:text-gray-600 transition-colors duration-200 underline decoration-2 underline-offset-4" style="color: #1f2937;">
                         Sign in here
@@ -161,12 +161,12 @@ require_once __DIR__ . '/../src/views/partials/header.php';
             </div>
 
             <!-- Form -->
-            <div class="px-8 pb-8">
-                <form id="registerForm" method="POST" action="register.php" class="space-y-6">
+            <div class="px-6 pb-6 sm:px-7 sm:pb-7">
+                <form id="registerForm" method="POST" action="register.php" class="space-y-4">
                     <!-- Basic Information -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="animate-fade-in" style="animation-delay: 0.6s;">
-                            <label for="name" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                            <label for="name" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                                 Full Name <span class="text-red-500">*</span>
                             </label>
                             <input 
@@ -175,14 +175,14 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                 name="name" 
                                 required 
                                 value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>"
-                                class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium"
+                                class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium"
                                 style="color: #1f2937;"
                                 placeholder="Enter your full name"
                             >
                         </div>
 
                         <div class="animate-fade-in" style="animation-delay: 0.7s;">
-                            <label for="email" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                            <label for="email" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                                 Email Address <span class="text-red-500">*</span>
                             </label>
                             <input 
@@ -191,7 +191,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                 name="email" 
                                 required 
                                 value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>"
-                                class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium"
+                                class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium"
                                 style="color: #1f2937;"
                                 placeholder="Enter your email address"
                             >
@@ -199,9 +199,9 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                     </div>
 
                     <!-- Password Fields -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="animate-fade-in" style="animation-delay: 0.8s;">
-                            <label for="password" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                            <label for="password" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                                 Password <span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
@@ -210,7 +210,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                     id="password" 
                                     name="password" 
                                     required 
-                                    class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium pr-12"
+                                    class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium pr-12"
                                     style="color: #1f2937;"
                                     placeholder="Create a strong password"
                                 >
@@ -231,7 +231,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                         </div>
 
                         <div class="animate-fade-in" style="animation-delay: 0.9s;">
-                            <label for="password_confirmation" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                            <label for="password_confirmation" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                                 Confirm Password <span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
@@ -240,7 +240,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                     id="password_confirmation" 
                                     name="password_confirmation" 
                                     required 
-                                    class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium pr-12"
+                                    class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl placeholder-gray-500 focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium pr-12"
                                     style="color: #1f2937;"
                                     placeholder="Confirm your password"
                                 >
@@ -257,33 +257,32 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L5.64 5.64m4.242 4.242L5.64 5.64m0 0L5 5m.64.64l12.72 12.72"/>
                                     </svg>
                                 </button>
-                                </button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Role Selection -->
                     <div class="animate-fade-in" style="animation-delay: 1s;">
-                        <label for="role" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                        <label for="role" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                             Account Type <span class="text-red-500">*</span>
                         </label>
-                        <select id="role" name="role" class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-base font-medium" style="color: #1f2937;">
+                        <select id="role" name="role" class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-gray-900 focus:bg-white transition-all duration-300 text-sm font-medium" style="color: #1f2937;">
                             <option value="user" <?php echo (($_POST['role'] ?? 'user') === 'user') ? 'selected' : ''; ?>>Health Tracker User</option>
                             <option value="doctor" <?php echo (($_POST['role'] ?? 'user') === 'doctor') ? 'selected' : ''; ?>>Healthcare Professional</option>
                         </select>
-                        <p class="mt-2 text-sm font-medium" style="color: #666;">Choose "Healthcare Professional" if you're a licensed medical practitioner.</p>
+                        <p class="mt-1 text-xs sm:text-sm font-medium" style="color: #666;">Choose "Healthcare Professional" if you're a licensed medical practitioner.</p>
                     </div>
 
                     <!-- Doctor-specific Fields -->
-                    <div id="doctorFields" class="<?php echo (($_POST['role'] ?? 'user') === 'doctor') ? 'show' : 'hidden'; ?> space-y-6 p-6 bg-gray-50 rounded-2xl border-2 border-gray-300 animate-fade-in" style="animation-delay: 1.1s;">
-                        <h3 class="text-xl font-semibold mb-4" style="color: #1f2937;">Professional Information</h3>
+                    <div id="doctorFields" class="<?php echo (($_POST['role'] ?? 'user') === 'doctor') ? 'show' : 'hidden'; ?> space-y-4 p-4 bg-gray-50 rounded-2xl border-2 border-gray-300 animate-fade-in" style="animation-delay: 1.1s;">
+                        <h3 class="text-lg font-semibold mb-2" style="color: #1f2937;">Professional Information</h3>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label for="specialization" class="block text-base font-semibold mb-3" style="color: #1f2937;">
+                                <label for="specialization" class="block text-sm font-semibold mb-2" style="color: #1f2937;">
                                     Specialization <span class="text-red-500">*</span>
                                 </label>
-                                <select id="specialization" name="specialization" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:outline-none focus:border-gray-900 transition-all duration-300" style="color: #1f2937;">
+                                <select id="specialization" name="specialization" class="w-full px-4 py-2.5 bg-white border-2 border-gray-300 rounded-xl focus:outline-none focus:border-gray-900 transition-all duration-300 text-sm" style="color: #1f2937;">
                                     <option value="">Select specialization...</option>
                                     <option value="general" <?php echo (($_POST['specialization'] ?? '') === 'general') ? 'selected' : ''; ?>>General Practice</option>
                                     <option value="cardiology" <?php echo (($_POST['specialization'] ?? '') === 'cardiology') ? 'selected' : ''; ?>>Cardiology</option>
@@ -299,7 +298,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                             </div>
 
                             <div>
-                                <label for="license_number" class="block text-sm font-semibold text-black mb-3">
+                                <label for="license_number" class="block text-sm font-semibold text-black mb-2">
                                     Medical License Number <span class="text-red-500">*</span>
                                 </label>
                                 <input 
@@ -307,18 +306,18 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                                     id="license_number" 
                                     name="license_number" 
                                     value="<?php echo htmlspecialchars($_POST['license_number'] ?? ''); ?>"
-                                    class="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl text-black placeholder-gray-400 focus:outline-none focus:border-black transition-all duration-300"
+                                    class="w-full px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-sm text-black placeholder-gray-400 focus:outline-none focus:border-black transition-all duration-300"
                                     placeholder="Enter license number"
                                 >
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label for="experience_years" class="block text-sm font-semibold text-black mb-3">
+                                <label for="experience_years" class="block text-sm font-semibold text-black mb-2">
                                     Years of Experience
                                 </label>
-                                <select id="experience_years" name="experience_years" class="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl text-black focus:outline-none focus:border-black transition-all duration-300">
+                                <select id="experience_years" name="experience_years" class="w-full px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-sm text-black focus:outline-none focus:border-black transition-all duration-300">
                                     <option value="">Select experience...</option>
                                     <option value="0-2">0-2 years</option>
                                     <option value="3-5">3-5 years</option>
@@ -330,14 +329,14 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                             </div>
 
                             <div>
-                                <label for="consultation_fee" class="block text-sm font-semibold text-black mb-3">
+                                <label for="consultation_fee" class="block text-sm font-semibold text-black mb-2">
                                     Consultation Fee ($)
                                 </label>
                                 <input 
                                     type="number" 
                                     id="consultation_fee" 
                                     name="consultation_fee" 
-                                    class="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl text-black placeholder-gray-400 focus:outline-none focus:border-black transition-all duration-300"
+                                    class="w-full px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-sm text-black placeholder-gray-400 focus:outline-none focus:border-black transition-all duration-300"
                                     placeholder="e.g., 75"
                                     min="0"
                                     step="5"
@@ -368,7 +367,7 @@ require_once __DIR__ . '/../src/views/partials/header.php';
                         <button
                             type="submit"
                             id="registerButton"
-                            class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-1 active:scale-95"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm sm:text-base font-semibold rounded-xl text-white transform transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                             style="background: linear-gradient(135deg, #1f2937 0%, #34d399 100%); box-shadow: 0 4px 15px rgba(28, 37, 41, 0.3);"
                             onmouseover="this.style.background='linear-gradient(135deg, #111827 0%, #34d399 100%)'"
                             onmouseout="this.style.background='linear-gradient(135deg, #1f2937 0%, #34d399 100%)'"
@@ -391,8 +390,8 @@ require_once __DIR__ . '/../src/views/partials/header.php';
         </div>
         
         <!-- Footer -->
-        <div class="text-center mt-8 animate-fade-in" style="animation-delay: 1.5s;">
-            <p class="text-sm text-gray-500">
+        <div class="text-center mt-4 animate-fade-in" style="animation-delay: 1.5s;">
+            <p class="text-xs sm:text-sm text-gray-500">
                 © 2025 Health Tracker. Built with ❤️ for better wellness.
             </p>
         </div>
