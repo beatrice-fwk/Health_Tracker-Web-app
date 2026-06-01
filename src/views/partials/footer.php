@@ -107,7 +107,7 @@
     <?php 
     // Only show AI Chatbox for regular users (not for doctors)
     // Check if user is logged in and is NOT a doctor
-    $showChatbot = !$auth->isLoggedIn() || ($auth->isLoggedIn() && $currentUser['role'] !== 'doctor');
+    $showChatbot = $auth->isLoggedIn() && $currentUser['role'] !== 'doctor';
     if ($showChatbot): 
     ?>
     <!-- AI Chatbox -->
@@ -124,9 +124,9 @@
         </button>
 
         <!-- Chat Window -->
-        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 transform origin-bottom-right">
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-[20rem] sm:w-[22rem] max-w-[calc(100vw-1.5rem)] max-h-[72vh] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 transform origin-bottom-right flex flex-col">
             <!-- Chat Header -->
-            <div class="bg-gradient-to-r from-primary to-accent text-white p-4 flex items-center justify-between">
+            <div class="bg-gradient-to-r from-primary to-accent text-white p-3.5 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -134,7 +134,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="font-semibold text-lg">Health Assistant</h3>
+                        <h3 class="font-semibold text-base">Health Assistant</h3>
                         <p class="text-xs text-white/80 flex items-center">
                             <span class="w-2 h-2 bg-green-400 rounded-full mr-1 animate-pulse"></span>
                             Online • AI Powered
@@ -149,7 +149,7 @@
             </div>
 
             <!-- Chat Messages -->
-            <div id="aiChatMessages" class="h-96 overflow-y-auto p-4 space-y-4 bg-gray-50">
+            <div id="aiChatMessages" class="h-72 sm:h-80 overflow-y-auto p-3.5 space-y-3 bg-gray-50">
                 <!-- Welcome Message -->
                 <div class="flex items-start space-x-2 animate-fade-in">
                     <div class="w-8 h-8 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
@@ -164,7 +164,7 @@
             </div>
 
             <!-- Chat Input -->
-            <div class="p-4 bg-white border-t border-gray-200">
+            <div class="p-3 bg-white border-t border-gray-200">
                 <div class="flex items-end space-x-2">
                     <div class="flex-1 relative">
                         <textarea 

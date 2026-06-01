@@ -10,6 +10,11 @@ header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../src/helpers/Database.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Handle preflight requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -102,6 +107,233 @@ function callHuggingFaceAPI($message, $config) {
     return null;
 }
 
+function normalizeWeightToKg($value, $unit = 'kg') {
+    $weight = (float) $value;
+    $unit = strtolower((string) $unit);
+
+    if (in_array($unit, ['lb', 'lbs', 'pound', 'pounds'], true)) {
+        $weight = $weight * 0.45359237;
+    }
+
+    return round($weight, 2);
+}
+
+function normalizeHeightToCm($value, $unit = 'cm') {
+    $height = (float) $value;
+    $unit = strtolower((string) $unit);
+
+    if (in_array($unit, ['m', 'meter', 'meters'], true)) {
+        $height = $height * 100;
+    }
+
+    if (in_array($unit, ['in', 'inch', 'inches'], true)) {
+        $height = $height * 2.54;
+    }
+
+    return round($height, 2);
+}
+
+function extractBmiDetails($message) {
+    $details = [
+        'weight_kg' => null,
+        'height_cm' => null,
+    ];
+
+    if (preg_match('/\bweight\b[^0-9]*([0-9]+(?:\.[0-9]+)?)\s*(kg|kgs|kilogram|kilograms|lb|lbs|pound|pounds)?/i', $message, $matches)) {
+        $weightUnit = $matches[2] ?? 'kg';
+        $details['weight_kg'] = normalizeWeightToKg($matches[1], $weightUnit);
+    } elseif (preg_match('/\b([0-9]+(?:\.[0-9]+)?)\s*(kg|kgs|kilogram|kilograms|lb|lbs|pound|pounds)\b/i', $message, $matches)) {
+        $details['weight_kg'] = normalizeWeightToKg($matches[1], $matches[2]);
+    }
+
+    if (preg_match('/\bheight\b[^0-9]*([0-9]+(?:\.[0-9]+)?)\s*(cm|m|meter|meters|in|inch|inches)?/i', $message, $matches)) {
+        $heightUnit = $matches[2] ?? 'cm';
+        $details['height_cm'] = normalizeHeightToCm($matches[1], $heightUnit);
+    } elseif (preg_match('/\b([0-9]+(?:\.[0-9]+)?)\s*(cm|m|meter|meters|in|inch|inches)\b/i', $message, $matches)) {
+        $details['height_cm'] = normalizeHeightToCm($matches[1], $matches[2]);
+    }
+
+    if ($details['height_cm'] === null && preg_match('/\b(?:height\b[^0-9]*)?(\d+)\s*(?:ft|feet|foot|\')\s*(\d{1,2})?\s*(?:in|inch|inches|\")?/i', $message, $matches)) {
+        $feet = (int) $matches[1];
+        $inches = isset($matches[2]) ? (int) $matches[2] : 0;
+        $details['height_cm'] = round((($feet * 12) + $inches) * 2.54, 2);
+    }
+
+    if (($details['weight_kg'] === null || $details['height_cm'] === null)
+        && preg_match('/\b([0-9]+(?:\.[0-9]+)?)\s*(kg|kgs)\b.*?\b([0-9]+(?:\.[0-9]+)?)\s*(cm|m|meter|meters)\b/i', $message, $matches)) {
+        if ($details['weight_kg'] === null) {
+            $details['weight_kg'] = normalizeWeightToKg($matches[1], $matches[2]);
+        }
+        if ($details['height_cm'] === null) {
+            $details['height_cm'] = normalizeHeightToCm($matches[3], $matches[4]);
+        }
+    }
+
+    return $details;
+}
+
+function bmiCategory($bmi) {
+    if ($bmi < 18.5) {
+        return 'Underweight';
+    }
+    if ($bmi < 25) {
+        return 'Normal weight';
+    }
+    if ($bmi < 30) {
+        return 'Overweight';
+    }
+    return 'Obese';
+}
+
+function saveBmiRecord($userId, $weightKg, $heightCm, $bmi, $category, $rawInput) {
+    try {
+        $database = new Database();
+        $db = $database->connect();
+
+        $stmt = $db->prepare(
+            'INSERT INTO bmi_records (user_id, weight_kg, height_cm, bmi_value, bmi_category, raw_input) VALUES (?, ?, ?, ?, ?, ?)'
+        );
+
+        $stmt->execute([
+            $userId,
+            $weightKg,
+            $heightCm,
+            $bmi,
+            $category,
+            $rawInput,
+        ]);
+
+        return true;
+    } catch (Exception $e) {
+        error_log('BMI record save failed: ' . $e->getMessage());
+        return false;
+    }
+}
+
+function handleBmiConversation($message) {
+    if (!isset($_SESSION['chatbot_bmi_state'])) {
+        $_SESSION['chatbot_bmi_state'] = [
+            'step' => null,
+            'weight_kg' => null,
+            'height_cm' => null,
+        ];
+    }
+
+    $state = $_SESSION['chatbot_bmi_state'];
+    if (!isset($state['step'])) {
+        $state['step'] = null;
+    }
+
+    $isBmiIntent = preg_match('/\b(bmi|body mass index)\b/i', $message) === 1;
+    $extracted = extractBmiDetails($message);
+
+    if (
+        $state['step'] === null
+        && !$isBmiIntent
+        && $extracted['weight_kg'] === null
+        && $extracted['height_cm'] === null
+    ) {
+        return null;
+    }
+
+    if ($isBmiIntent && $state['step'] === null) {
+        $_SESSION['chatbot_bmi_state'] = [
+            'step' => 'await_weight',
+            'weight_kg' => null,
+            'height_cm' => null,
+        ];
+
+        return 'Sure — I can calculate your BMI. First, please provide your weight (e.g., 70 kg).';
+    }
+
+    $weightKg = $state['weight_kg'];
+    $heightCm = $state['height_cm'];
+
+    if ($state['step'] === 'await_weight') {
+        if ($extracted['weight_kg'] === null) {
+            if ($extracted['height_cm'] !== null) {
+                return 'Please provide your weight first (for example: 70 kg).';
+            }
+            return 'Please share your weight first (for example: 70 kg).';
+        }
+
+        $weightKg = $extracted['weight_kg'];
+
+        if ($weightKg < 20 || $weightKg > 400) {
+            return 'Please provide a valid weight between 20 kg and 400 kg.';
+        }
+
+        $_SESSION['chatbot_bmi_state'] = [
+            'step' => 'await_height',
+            'weight_kg' => $weightKg,
+            'height_cm' => null,
+        ];
+
+        return "Got it. Your weight is {$weightKg} kg. Now please provide your height (e.g., 175 cm or 5'9).";
+    }
+
+    if ($state['step'] === 'await_height') {
+        if ($extracted['height_cm'] === null) {
+            return 'Please provide your height now (for example: 175 cm or 5\'9).';
+        }
+
+        $heightCm = $extracted['height_cm'];
+
+        if ($heightCm < 90 || $heightCm > 250) {
+            return 'Please provide a valid height between 90 cm and 250 cm.';
+        }
+    } elseif ($state['step'] === null && $extracted['weight_kg'] !== null && $extracted['height_cm'] !== null) {
+        // If user provides both values without explicitly starting BMI flow.
+        $weightKg = $extracted['weight_kg'];
+        $heightCm = $extracted['height_cm'];
+    } else {
+        return null;
+    }
+
+    if ($weightKg < 20 || $weightKg > 400) {
+        return 'Please provide a valid weight between 20 kg and 400 kg.';
+    }
+
+    if ($heightCm < 90 || $heightCm > 250) {
+        return 'Please provide a valid height between 90 cm and 250 cm.';
+    }
+
+    $heightM = $heightCm / 100;
+    $bmi = round($weightKg / ($heightM * $heightM), 2);
+    $category = bmiCategory($bmi);
+    $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
+    $isSaved = saveBmiRecord($userId, $weightKg, $heightCm, $bmi, $category, $message);
+
+    $_SESSION['chatbot_bmi_state'] = [
+        'step' => null,
+        'weight_kg' => null,
+        'height_cm' => null,
+    ];
+
+    $saveLine = $isSaved
+        ? "\n\n✅ I have saved this BMI entry to your records."
+        : "\n\n⚠️ I calculated your BMI, but I could not save the record right now.";
+
+    // Recommendations based on BMI category
+    $recommendation = '';
+    switch ($category) {
+        case 'Underweight':
+            $recommendation = "\n\n🔎 Recommendation: You are underweight. Consider increasing your calorie intake with healthy, nutrient-rich foods. Consult a healthcare provider or nutritionist for a personalized plan. Include strength training to build muscle mass.";
+            break;
+        case 'Normal weight':
+            $recommendation = "\n\n🎉 Recommendation: You are in the normal weight range. Maintain your healthy lifestyle with balanced nutrition and regular physical activity. Keep up the good work!";
+            break;
+        case 'Overweight':
+            $recommendation = "\n\n⚠️ Recommendation: You are overweight. Focus on a balanced diet, reduce processed foods and sugary drinks, and increase your physical activity. Aim for at least 150 minutes of moderate exercise per week. Consider consulting a healthcare provider for guidance.";
+            break;
+        case 'Obese':
+            $recommendation = "\n\n🚨 Recommendation: Your BMI is in the obese range. It's important to take action for your health. Adopt a healthy eating plan, increase daily activity, and seek support from a healthcare professional. Small, consistent changes can make a big difference.";
+            break;
+    }
+
+    return "Your BMI is {$bmi}.\nCategory: {$category}.\n(Weight: {$weightKg} kg, Height: {$heightCm} cm){$saveLine}{$recommendation}";
+}
+
 /**
  * Fallback rule-based responses
  */
@@ -151,6 +383,18 @@ function getRuleBasedResponse($message) {
 }
 
 try {
+    $response = handleBmiConversation($userMessage);
+
+    if ($response !== null) {
+        echo json_encode([
+            'success' => true,
+            'message' => $response,
+            'provider' => 'bmi',
+            'timestamp' => date('c')
+        ]);
+        exit();
+    }
+
     $response = null;
     
     // Try AI API first
